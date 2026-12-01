@@ -2,14 +2,15 @@
 
 All lab programs from both repositories, plus an **interactive version of
 every program** that takes your input (parameters, custom data, test samples).
+All files are in the main folder: the interactive versions start with `01_` … `09_`.
 
-Sources:
-- https://github.com/99Aval/AIML-LAB  → `original/repo1_99Aval/`
-- https://github.com/Hitme02/5th-SEM-CS-Cluster (AIML/Lab progs) → `original/repo2_Hitme02/`
+Sources of the original programs:
+- https://github.com/99Aval/AIML-LAB → `8puzzle.py`, `alphabeta.py`, `hillclimbing.py`, `kmeans.py`, `knn.py`, `logisticregression.py`, `naivebyes.py`, `ttt.py`
+- https://github.com/Hitme02/5th-SEM-CS-Cluster (AIML/Lab progs) → `EightPuzzleAstar.py`, `GameOf20.py`, `HillClimbSearchEval.py`, `Kmeans.py`, `Knn.py`, `LogisticRegression.py`, `NaiveBayes.py`, `TicTacToe.py`, `newtest.py`
 
 ## Contents
 
-| # | Interactive version (`interactive/`) | What you can enter | Originals |
+| # | Interactive version | What you can enter | Originals |
 |---|---|---|---|
 | 1 | `01_8puzzle_astar.py` | start + goal state, heuristic (misplaced / Manhattan); checks solvability | `8puzzle.py`, `EightPuzzleAstar.py` |
 | 2 | `02_alpha_beta_pruning.py` | leaf values, branching factor, MAX/MIN root; shows pruned leaves | `alphabeta.py` |
@@ -27,28 +28,28 @@ Plots are saved as PNG files in `outputs/` (and also open in a window on a deskt
 ## Setup on Ubuntu (one time)
 
 ```bash
-cd ~/Downloads                       # wherever you saved the file
-tar -xzf AIML_Lab_Package.tar.gz     # or: unzip AIML_Lab_Package.zip
-cd AIML_Lab_Package
+sudo apt update && sudo apt install -y git
+git clone https://github.com/DaronJaegar/AIML-Lab-Package.git
+cd AIML-Lab-Package
 bash setup.sh                        # installs python3, venv, numpy, scikit-learn, matplotlib
 ```
 
 ## Running
 
 ```bash
-./run.sh                                         # menu of all 25 programs
-./run.sh interactive/07_knn.py                   # run one program directly
-./run.sh original/repo2_Hitme02/GameOf20.py
+bash run.sh                     # menu of all 25 programs
+bash run.sh 07_knn.py           # run one program directly
+bash run.sh GameOf20.py
 ```
 
 Without the menu script:
 ```bash
 source .venv/bin/activate
-python interactive/01_8puzzle_astar.py
+python 01_8puzzle_astar.py
 ```
 
 ## Notes
-- `original/repo2_Hitme02/newtest.py` is included as-is but **does not run**: it imports a
+- `newtest.py` is included as-is but **does not run**: it imports a
   module `sklearnk` that does not exist. It is left out of the menu.
 - `EightPuzzleAstar.py` (repo 2) orders the queue by h(n) only (greedy best-first, not true A*),
   so it finds a 31-move path for its example where the optimal is 9. The interactive version uses

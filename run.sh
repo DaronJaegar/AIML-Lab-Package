@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
-# Menu to run any lab program.  Usage:  ./run.sh          (menu)
-#                                       ./run.sh <file.py> (run one file directly)
+# Menu to run any lab program.  Usage:  bash run.sh            (menu)
+#                                       bash run.sh <file.py>  (run one file directly)
 cd "$(dirname "$0")"
 ROOT="$(pwd)"
+mkdir -p outputs              # plots / output files are written here
 
 if [ -x .venv/bin/python ]; then PY="$ROOT/.venv/bin/python"; else PY=python3; fi
 
-run() {                       # plots / output files are written to outputs/
+run() {
     echo "------------------------------------------------------------"
     echo "Running: $1"
     echo "------------------------------------------------------------"
@@ -17,8 +18,8 @@ run() {                       # plots / output files are written to outputs/
 
 if [ -n "$1" ]; then (cd "$ROOT/outputs" && "$PY" "$ROOT/$1"); exit; fi
 
-mapfile -t FILES < <(ls interactive/*.py original/repo1_99Aval/*.py original/repo2_Hitme02/*.py \
-                     | grep -v newtest.py)
+# Interactive versions (01_..09_) first, then the original programs
+mapfile -t FILES < <(ls [0-9][0-9]_*.py; ls *.py | grep -v -e '^[0-9][0-9]_' -e '^newtest.py$')
 
 while true; do
     clear

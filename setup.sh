@@ -15,4 +15,4 @@ python3 -m venv .venv
 
 chmod +x run.sh
 echo
-echo ">> Setup complete. Start the program menu with:  ./run.sh"
+echo ">> Setup complete. Start the program menu with:  bash run.sh"
